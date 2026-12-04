@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency Department Length of Stay and Patient Volume | Wintana Medhanie</title>
+<style>
+:root{--ink:#242722;--muted:#535b50;--paper:#f7f6ef;--line:#cdd1c4;--green:#214b38;--mint:#e0e9d8;--gold:#f2e9cd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+a{color:var(--green);text-underline-offset:.23em}
+a:focus-visible{outline:2px solid var(--green);outline-offset:5px}
+.wrap{max-width:1120px;margin:auto;padding-inline:32px}
+header .wrap,footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:20px}
+header{border-bottom:1px solid var(--line)}
+nav{display:flex;gap:clamp(12px,3vw,30px);flex-wrap:wrap}
+nav a,.brand{text-decoration:none;font-weight:650}
+nav a:hover,.brand:hover{text-decoration:underline}
+.hero{padding-block:clamp(55px,9vw,114px);display:grid;grid-template-columns:1fr 245px;align-items:end;gap:36px}
+small,.eyebrow{font-size:.77rem;font-weight:700;letter-spacing:.085em;text-transform:uppercase;color:var(--green)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.08;margin:0;font-weight:500}
+h1{font-size:clamp(3.5rem,9.5vw,8rem);letter-spacing:-.08em}
+h2{font-size:clamp(2.3rem,5vw,4rem);letter-spacing:-.05em}
+h3{font-size:clamp(1.55rem,2.8vw,2.25rem);letter-spacing:-.035em}
+.hero p:not(.eyebrow){max-width:37rem;font-size:1.15rem;color:var(--muted)}
+.hero aside{border-left:1px solid var(--line);padding:8px 0 8px 20px}
+.hero aside p{margin:.35rem 0 0;font-size:.98rem!important}
+.button{display:inline-block;background:var(--green);color:white;padding:10px 18px;border-radius:4px;text-decoration:none;font-weight:650;margin-top:7px}
+.button:hover{background:#163827}
+section{border-top:1px solid var(--line);padding-block:38px 58px}
+section h2{margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+article{border:1px solid var(--line);border-radius:7px;padding:clamp(20px,3vw,34px);display:flex;flex-direction:column}
+article:nth-child(1){background:var(--mint)}
+article:nth-child(2){background:var(--gold)}
+article h3{margin-top:12px}
+article:target,.row:target{outline:2px solid var(--green);outline-offset:4px}
+.project-link{margin:0 0 14px;font-weight:650}
+.project-link a{display:inline-block}
+article p,.row p{color:var(--muted)}
+.tags{margin:auto 0 0;padding:6px 0 0;display:flex;gap:7px;flex-wrap:wrap;list-style:none}
+.tags li{border:1px solid #a3ae9d;border-radius:30px;padding:2px 10px;font-size:.8rem}
+.row{padding-block:20px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.3fr;gap:12px 30px}
+.row p{margin:.35em 0}
+footer{background:var(--mint)}
+@media(max-width:680px){.wrap{padding-inline:20px}.hero,.grid,.row{grid-template-columns:1fr}.hero{gap:23px}article{min-height:0}}
+
+.project-hero { padding-block:clamp(40px,8vw,90px) }
+.project-hero h1 { font-size:clamp(2.6rem,7vw,5.5rem);letter-spacing:-.06em }
+.project-hero p, section p { max-width:42rem;color:var(--muted) }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="./">Wintana Medhanie</a><nav aria-label="Portfolio"><a href="./#hospital-capacity">Back to projects</a></nav></div></header>
+<main class="wrap">
+<div class="project-hero">
+<p class="eyebrow">2026 · CIS 444/544 · Group 4</p>
+<h1>Emergency Department Length of Stay and Patient Volume</h1>
+<p>Our team studied where emergency department stays were longest across U.S. hospitals, how stays varied with patient volume, and where patients more often left before being seen.</p>
+<p><a href="ed-performance-dashboard.html">Explore the interactive dashboard</a> · <a href="ed-performance-presentation.pptx" download>Download the team presentation</a></p>
+</div>
+<section><h2>What we found</h2>
+<ul>
+<li><strong>148 minutes</strong> was the median across hospitals with an available comparison length-of-stay score. Among states with at least 10 reporting hospitals, North Dakota had a median of 105 minutes and Maryland had a median of 241 minutes.</li>
+<li><strong>120 to 192.5 minutes</strong> was the increase in median stay from low- to very-high-volume emergency departments. The mean rate of leaving before being seen rose from 1.08% to 2.31% across those same groups.</li>
+<li><strong>83 minutes for psychiatric visits and 152 minutes for transfers</strong> were the median differences compared with other ED visits at the same reporting hospitals.</li>
+</ul>
+</section>
+<section><h2>How we analyzed the data</h2>
+<p>We profiled the CMS file in Python with pandas and built a MySQL pipeline to validate scores and reshape 32,606 measure records into one row per hospital. The snapshot covered seven emergency department measures at 4,658 hospitals across 56 states and territories. The dashboard lets viewers filter by region, state or territory, and ED patient volume.</p>
+</section>
+<section><h2>Reporting periods and limits</h2>
+<p>CMS reported ED volume and the percentage of patients who left before being seen for calendar year 2024. The length-of-stay and stroke imaging measures cover October 2024 through September 2025. Comparisons give each reporting hospital equal weight, and reporting coverage varies by measure. This hospital-level snapshot describes associations. It has no direct measures of staffed beds or patient-level visit milestones.</p>
+<p><a href="https://data.cms.gov/provider-data/dataset/yv7e-xc69">CMS Timely and Effective Care data catalog</a></p>
+</section>
+</main>
+<footer><div class="wrap"><strong>Wintana Medhanie</strong><a href="./#projects">Explore more projects</a></div></footer>
+</body>
+</html>

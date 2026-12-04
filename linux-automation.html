@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux Automation Scripts | Wintana Medhanie</title>
+<style>
+:root{--ink:#242722;--muted:#535b50;--paper:#f7f6ef;--line:#cdd1c4;--green:#214b38;--mint:#e0e9d8;--gold:#f2e9cd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+a{color:var(--green);text-underline-offset:.23em}
+a:focus-visible{outline:2px solid var(--green);outline-offset:5px}
+.wrap{max-width:1120px;margin:auto;padding-inline:32px}
+header .wrap,footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:20px}
+header{border-bottom:1px solid var(--line)}
+nav{display:flex;gap:clamp(12px,3vw,30px);flex-wrap:wrap}
+nav a,.brand{text-decoration:none;font-weight:650}
+nav a:hover,.brand:hover{text-decoration:underline}
+.hero{padding-block:clamp(55px,9vw,114px);display:grid;grid-template-columns:1fr 245px;align-items:end;gap:36px}
+small,.eyebrow{font-size:.77rem;font-weight:700;letter-spacing:.085em;text-transform:uppercase;color:var(--green)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.08;margin:0;font-weight:500}
+h1{font-size:clamp(3.5rem,9.5vw,8rem);letter-spacing:-.08em}
+h2{font-size:clamp(2.3rem,5vw,4rem);letter-spacing:-.05em}
+h3{font-size:clamp(1.55rem,2.8vw,2.25rem);letter-spacing:-.035em}
+.hero p:not(.eyebrow){max-width:37rem;font-size:1.15rem;color:var(--muted)}
+.hero aside{border-left:1px solid var(--line);padding:8px 0 8px 20px}
+.hero aside p{margin:.35rem 0 0;font-size:.98rem!important}
+.button{display:inline-block;background:var(--green);color:white;padding:10px 18px;border-radius:4px;text-decoration:none;font-weight:650;margin-top:7px}
+.button:hover{background:#163827}
+section{border-top:1px solid var(--line);padding-block:38px 58px}
+section h2{margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+article{border:1px solid var(--line);border-radius:7px;padding:clamp(20px,3vw,34px);display:flex;flex-direction:column}
+article:nth-child(1){background:var(--mint)}
+article:nth-child(2){background:var(--gold)}
+article h3{margin-top:12px}
+article:target,.row:target{outline:2px solid var(--green);outline-offset:4px}
+.project-link{margin:0 0 14px;font-weight:650}
+.project-link a{display:inline-block}
+article p,.row p{color:var(--muted)}
+.tags{margin:auto 0 0;padding:6px 0 0;display:flex;gap:7px;flex-wrap:wrap;list-style:none}
+.tags li{border:1px solid #a3ae9d;border-radius:30px;padding:2px 10px;font-size:.8rem}
+.row{padding-block:20px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.3fr;gap:12px 30px}
+.row p{margin:.35em 0}
+footer{background:var(--mint)}
+@media(max-width:680px){.wrap{padding-inline:20px}.hero,.grid,.row{grid-template-columns:1fr}.hero{gap:23px}article{min-height:0}}
+
+.project-hero { padding-block:clamp(40px,8vw,90px) }
+.project-hero h1 { font-size:clamp(2.6rem,7vw,5.5rem);letter-spacing:-.06em }
+.project-hero p, section p { max-width:42rem;color:var(--muted) }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="./">Wintana Medhanie</a><nav aria-label="Portfolio"><a href="./#linux-automation">Back to projects</a></nav></div></header>
+<main class="wrap">
+<div class="project-hero">
+<p class="eyebrow">Systems administration · Bash portfolio project</p>
+<h1>Linux Automation Scripts</h1>
+<p>Routine system checks and backups are easy to skip or perform inconsistently. This project shows how I would automate both tasks with Bash so the same checks run each time and failures are visible.</p>
+</div>
+<section><h2>System health report</h2>
+<p>The script takes a filesystem path and a disk-use warning threshold. After validating the inputs, it collects uptime, load, memory, and disk usage with standard Linux tools. If disk usage reaches the threshold, it prints a warning and exits with status 1 so a scheduled job can surface the result.</p>
+<p><a href="linux-system-report.sh" download>Download the system report script</a></p>
+</section>
+<section><h2>Verified backup</h2>
+<p>The script takes a source directory and a backup destination. It checks that the destination is outside the source, then creates a temporary archive with restricted permissions. It checks that the archive can be read before publishing it under a timestamped name. This keeps incomplete archives out of the backup directory’s list of finished backups.</p>
+<p><a href="linux-backup.sh" download>Download the backup script</a></p>
+</section>
+<section><h2>What the demos show</h2>
+<p>The health report turns a disk reading into a clear status. For example, a filesystem at 87% use triggers a warning with an 85% threshold. The backup script returns a path only after it can read the completed archive. Both scripts run with ordinary user permissions on GNU/Linux.</p>
+<h3>Try both scripts</h3><pre><code>bash linux-system-report.sh / 85
+mkdir -p demo-files demo-backups
+printf '%s\n' 'Example data' &gt; demo-files/example.txt
+bash linux-backup.sh demo-files demo-backups</code></pre>
+</section>
+<section><h2>Related Linux administration work</h2>
+<p>My earlier Linux work included account management, file permissions, and log monitoring. I applied least-privilege access and reviewed logs and permissions for potential issues.</p>
+</section>
+</main>
+<footer><div class="wrap"><strong>Wintana Medhanie</strong><a href="./#projects">Explore more projects</a></div></footer>
+</body>
+</html>

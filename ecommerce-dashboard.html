@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>E-commerce Sales and Customer Retention | Wintana Medhanie</title>
+<style>
+*{box-sizing:border-box}body{background:#eff4f9;color:#17283c;font:1rem system-ui;margin:0}main{max-width:66rem;margin:auto;padding:3rem 1rem}h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.05;margin:.8rem 0}p{max-width:65ch}section{background:white;padding:1.5rem;border-radius:1rem;margin:1.25rem 0}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}dd{margin:0;font-size:1.5rem;font-weight:bold}select,button{font:inherit;padding:.45rem}button{margin-left:.5rem}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:.6rem .35rem;border-bottom:1px solid #dce3ea}meter{display:block;width:100%;min-width:4rem}a{color:#124d86}
+</style><main><header><a href="ecommerce-analysis.html">Back to project</a><p>Wintana Medhanie · Analytics portfolio</p><h1>E-commerce Sales and Customer Retention</h1><p>Explore how purchase activity changes by month and how many customers return after their first order. This demo uses synthetic orders from a fictional store.</p></header>
+<section><label for="month">Sales month</label> <select id="month"></select><button id="download" type="button">Download orders CSV</button><dl id="metrics" aria-live="polite"></dl></section>
+<section><h2>30-day retention by first-order month</h2><p>Retention is the share of first-time customers who make another purchase within 30 days. Only cohorts with a full 30 days of observation are included.</p><table><thead><tr><th>First order</th><th>Customers</th><th>Returned</th><th>Retention</th></tr></thead><tbody id="cohorts"></tbody></table></section>
+<section><h2>How to read the dashboard</h2><p>Compare sales and average order value across months. Use the retention table to see whether shoppers in each acquisition cohort came back. A repeat buyer in the monthly sales view is someone who purchased that month and had placed an earlier order by month end.</p></section></main>
+<script>
+const months = ['2025-01','2025-02','2025-03','2025-04','2025-05','2025-06'];
+const orders = [];
+const firstOrders = new Map();
+for (const [index, month] of months.entries()) {
+  for (let i = 0; i < 24 + index * 3; i++) {
+    const customer = 'C' + (index * 100 + i + 1);
+    const date = month + '-' + String(2 + i % 19).padStart(2, '0');
+    const day = Date.parse(date);
+    firstOrders.set(customer, day);
+    orders.push({customer, day, cents: 1800 + (i * 971 + index * 313) % 9200});
+    if (i % 10 < [3,4,3,5,4,5][index]) {
+      orders.push({customer, day: day + (8 + i % 16) * 86400000, cents: 1500 + (i * 619) % 8000});
+    }
+  }
+}
+const cutoff = Date.parse('2025-07-01');
+const observed = orders.filter(order => order.day < cutoff).sort((a,b) => a.day - b.day);
+const iso = day => new Date(day).toISOString().slice(0,10);
+const label = month => new Date(month + '-02').toLocaleDateString('en-US',{month:'long',year:'numeric'});
+const money = cents => (cents / 100).toLocaleString('en-US',{style:'currency',currency:'USD'});
+const select = document.querySelector('#month');
+const metrics = document.querySelector('#metrics');
+for (const month of months) select.add(new Option(label(month),month));
+select.value = months.at(-1);
+function render() {
+  const month = select.value;
+  const monthly = observed.filter(order => iso(order.day).startsWith(month));
+  const end = Date.parse(month + '-01') + 32 * 86400000;
+  const throughMonth = observed.filter(order => order.day < end && iso(order.day).slice(0,7) <= month);
+  const buyers = new Set(monthly.map(order => order.customer));
+  const repeat = new Set(throughMonth.filter(order => buyers.has(order.customer) && order.day > firstOrders.get(order.customer)).map(order => order.customer));
+  const revenue = monthly.reduce((total,order) => total + order.cents,0);
+  metrics.innerHTML = [['Sales',money(revenue)],['Orders',monthly.length],['Average order value',money(revenue / monthly.length)],['Repeat buyers',repeat.size + ' / ' + buyers.size]].map(([name,value]) => '<div><dt>' + name + '</dt><dd>' + value + '</dd></div>').join('');
+}
+select.addEventListener('change',render);
+render();
+for (const month of months.slice(0,-1)) {
+  const customers = [...firstOrders].filter(([,day]) => iso(day).startsWith(month));
+  const returned = customers.filter(([customer,day]) => observed.some(order => order.customer === customer && order.day > day && order.day <= day + 30 * 86400000)).length;
+  const rate = (100 * returned/customers.length).toFixed(1);
+  document.querySelector('#cohorts').insertAdjacentHTML('beforeend','<tr><th scope="row">' + label(month) + '</th><td>' + customers.length + '</td><td>' + returned + '</td><td>' + rate + '%<meter aria-label="Retention" min="0" max="100" value="' + rate + '"></meter></td></tr>');
+}
+document.querySelector('#download').addEventListener('click', () => {
+  const csv = ['order_id,customer_id,order_date,order_total_usd', ...observed.map((order,i) => [i+1,order.customer,iso(order.day),(order.cents/100).toFixed(2)].join(','))].join('\n');
+  const url = URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'synthetic-ecommerce-orders.csv';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+</script></html>
